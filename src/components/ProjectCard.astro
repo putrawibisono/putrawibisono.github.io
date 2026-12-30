@@ -12,7 +12,7 @@ const { project, showDiagram = true } = Astro.props;
 
 <article class="monograph-entry" data-category={project.category}>
   <div class="monograph-entry-grid">
-    <!-- Left Metadata Margin -->
+    <!-- Left Metadata Column -->
     <div class="entry-meta-col">
       <div>
         <span class="status-tag">
@@ -29,7 +29,7 @@ const { project, showDiagram = true } = Astro.props;
       </div>
     </div>
 
-    <!-- Right Editorial Prose & Figure -->
+    <!-- Right Technical Specification Body -->
     <div class="entry-body-col">
       <h3 class="entry-title">
         <a href={`/projects/${project.slug}/`}>{project.title}</a>
@@ -47,17 +47,18 @@ const { project, showDiagram = true } = Astro.props;
       }
 
       <div class="entry-findings">
-        <span class="sidenote-label">
-          Key Results
-        </span>
+        <span class="sidenote-label">Key Results</span>
         <ul>
           {project.outcomes.map((outcome) => <li>{outcome}</li>)}
         </ul>
       </div>
 
       <div class="entry-footer-link">
-        <a href={`/projects/${project.slug}/`} class="text-link">
-          Read Project Details →
+        <a href={`/projects/${project.slug}/`} class="folio-action">
+          <span>Read Specification</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M2.5 8h10.5M9 3.5L13.5 8 9 12.5" stroke-linecap="square" />
+          </svg>
         </a>
       </div>
     </div>

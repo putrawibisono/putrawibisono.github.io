@@ -70,7 +70,7 @@ export const siteMetadata = {
     "Data engineering, battery manufacturing, and materials science (Ex-Tesla, Ex-Rivian, UC Berkeley M.Eng., UC San Diego B.S.). Business Operations & Strategy at a family-owned enterprise.",
   siteUrl: 'https://putrawibisono.com',
   githubPagesUrl: 'https://putrawibisono.github.io',
-  email: 'putrawibisonos@gmail.com',
+  email: 'putra_wibisono@berkeley.edu',
   affiliation: 'UC Berkeley (M.Eng.) · UC San Diego (B.S.)',
   location: 'Berkeley, CA & Indonesia',
   githubUsername: 'EytaW',
@@ -555,6 +555,6 @@ export const recommendationLetterPolicy = {
   ],
   timelineNotice:
     'Please send requests at least 3–4 weeks before the earliest deadline so I have enough time to write a detailed letter.',
-  contactEmail: 'putrawibisonos@gmail.com',
+  contactEmail: 'putra_wibisono@berkeley.edu',
   subjectLine: 'Recommendation Letter Request',
 };

@@ -1,117 +1,188 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
 import {
   siteMetadata,
-  identityPillars,
   biographyNarrative,
   experienceList,
   projectsList,
   skillGroups,
 } from '../data/profile';
 
-const featuredProjects = projectsList.filter((p) => p.featured);
+const leadProject = projectsList[0];
+const archiveLinks = [
+  { num: '01', label: 'FAST & RAPID', href: `/projects/${projectsList[0].slug}/` },
+  { num: '02', label: 'CELL FORMATION', href: `/projects/${projectsList[1].slug}/` },
+  { num: '03', label: 'LPCVD REACTOR', href: `/projects/${projectsList[2].slug}/` },
+  { num: '04', label: 'GITLET VCS', href: `/projects/${projectsList[3].slug}/` },
+];
 ---
 
 <BaseLayout
   title={siteMetadata.title}
-  description={siteMetadata.subheadline}
+  description={siteMetadata.shortBio}
+  canonicalPath="/"
+  ogType="profile"
 >
-  <!-- Identity Summary Banner -->
-  <section class="identity-banner" aria-label="Professional Summary">
-    <div class="identity-banner-top">
-      <div class="identity-name-line">
-        <span class="identity-primary-role">{siteMetadata.roleHeadline}</span>
-        <span class="sans-note" style="color: var(--rubric); font-weight: 500;">
-          {siteMetadata.currentRoleTag}
-        </span>
-      </div>
-      <div class="mono-cite">
-        <a href={`mailto:${siteMetadata.email}`} class="text-link">{siteMetadata.email}</a>
+  <!-- Opening DIN Cover Sheet -->
+  <section class="din-hero" aria-labelledby="hero-display-heading">
+    <h1 id="hero-display-heading" class="din-display-title">
+      Putra Wibisono
+      <span class="din-display-subline">Data &amp; Materials Engineering</span>
+    </h1>
+    <p class="din-credentials-line">
+      Systems Architecture &middot; Tesla &middot; Rivian &middot; ATOM Science &middot; UC Berkeley
+    </p>
+  </section>
+
+  <!-- 3-Column Ruled Production Specification Table -->
+  <section class="din-spec-grid" aria-label="Engineering and academic summary">
+    <div class="din-spec-col">
+      <div class="din-spec-col-head">COL 01 / TESLA</div>
+      <div class="din-spec-col-body">
+        <h2 class="din-spec-col-title">Sr. Data Engineer [P3] &amp; Data Engineer [P2]</h2>
+        <ul class="din-spec-bullets">
+          <li><strong>FAST Library:</strong> Built Formation Analytics Screening Toolbox in Python for cell diagnostics.</li>
+          <li><strong>RAPID Telemetry:</strong> Maintained real-time dashboard across Berlin &amp; Austin Gigafactories.</li>
+          <li><strong>Milmont Streaming:</strong> Streamed facility sensor telemetry directly into AWS data pipelines.</li>
+          <li><strong>4680 Recipe API:</strong> Built API recipe synchronization workflows for 4680 battery cells.</li>
+        </ul>
       </div>
     </div>
 
-    <div class="identity-pillars-grid">
-      {identityPillars.map((pillar) => (
-        <div class="identity-pillar">
-          <span class="pillar-label">{pillar.label}</span>
-          <strong class="pillar-title">{pillar.primary}</strong>
-          <p class="pillar-detail">{pillar.detail}</p>
-        </div>
-      ))}
+    <div class="din-spec-col">
+      <div class="din-spec-col-head">COL 02 / RIVIAN &amp; ATOM SCIENCE</div>
+      <div class="din-spec-col-body">
+        <h2 class="din-spec-col-title">Cell Formation &amp; ML Screening</h2>
+        <ul class="din-spec-bullets">
+          <li><strong>6 Formation Recipes:</strong> Developed EV cell formation recipes for Rivian R1S, R2 &amp; R3 programs.</li>
+          <li><strong>SEI Diagnostics:</strong> Authored precharge Solid Electrolyte Interphase anomaly detection protocols.</li>
+          <li><strong>ATOM Science (SF):</strong> Applied Python transfer learning &amp; active learning for molecular screening.</li>
+          <li><strong>Physical-Digital Bridge:</strong> Connecting electrochemistry lab rigor to production software.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="din-spec-col">
+      <div class="din-spec-col-head">COL 03 / CREDENTIALS &amp; OPERATIONS</div>
+      <div class="din-spec-col-body">
+        <h2 class="din-spec-col-title">Education &amp; Current Role</h2>
+        <ul class="din-spec-bullets">
+          <li><strong>UC Berkeley:</strong> M.Eng. Materials Science &amp; Engineering, Data Science (3.92 GPA, 2023).</li>
+          <li><strong>UC San Diego:</strong> B.S. Chemical Engineering, Minor in Computer Science (2021).</li>
+          <li><strong>Current Role:</strong> Business Operations &amp; Strategy — Family-Owned Enterprise.</li>
+          <li><strong>Direct Contact:</strong> <a href={`mailto:${siteMetadata.email}`} class="text-link">{siteMetadata.email}</a></li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <!-- Section 1: About Me + Marginalia -->
-  <div class="reading-with-margin">
-    <div class="main-reading-col">
-      <span class="rubric-mark">I. About Me</span>
-      <h1 class="monograph-title">
-        Data engineering, <em>materials science</em>, and business operations.
-      </h1>
+  <!-- Heavy Double Structural Rule -->
+  <hr class="din-double-rule" />
 
-      <div class="essay-prose" style="margin-top: 1.5rem;">
-        <p class="dropcap essay-lead">
-          {biographyNarrative.lead}
-        </p>
-        {biographyNarrative.paragraphs.map((para) => <p>{para}</p>)}
+  <!-- Featured Specification 01 Band -->
+  <section class="din-featured-spec" aria-labelledby="spec-01-title">
+    <h2 id="spec-01-title" class="din-featured-heading">
+      SPEC 01 — FAST &amp; RAPID Gigafactory Telemetry Architecture
+    </h2>
+    <p class="din-featured-summary">
+      {leadProject.subtitle}
+    </p>
+
+    <div class="din-spec-split">
+      <div class="din-meta-rows">
+        <div class="din-meta-row">
+          <span class="din-meta-key">SYSTEM ID:</span>
+          <span>PW-SPEC-01 // {leadProject.organizationOrContext} ({leadProject.period})</span>
+        </div>
+        <div class="din-meta-row">
+          <span class="din-meta-key">STACK:</span>
+          <span>{leadProject.technologies.join(' · ')}</span>
+        </div>
+        <div class="din-meta-row">
+          <span class="din-meta-key">OUTCOME:</span>
+          <span>{leadProject.outcomes[0]}</span>
+        </div>
       </div>
 
-      <div style="margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
-        <a href="/experience/" class="folio-action folio-action-rubric">
-          Work Experience →
-        </a>
-        <a href="/projects/" class="folio-action">
-          Engineering Projects →
-        </a>
-        <a href="/cv/" class="folio-action">
-          Curriculum Vitae
+      <div class="din-cta-panel">
+        <span class="din-plus-mark" aria-hidden="true">[+]</span>
+        <a href={`/projects/${leadProject.slug}/`} class="din-cta-primary">
+          <span>Read Specification PW-01</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M2.5 8h10.5M9 3.5L13.5 8 9 12.5" stroke-linecap="square" />
+          </svg>
         </a>
       </div>
     </div>
 
-    <!-- Right Margin Column: Quick Notes -->
-    <aside class="margin-column" aria-label="Quick notes and contact">
-      <div class="sidenote-block">
-        <span class="sidenote-label">Technical Focus</span>
-        <p>
-          Building reliable data pipelines, analytical screening tools, and simulation models for battery manufacturing, materials research, and physical-world operations.
-        </p>
-      </div>
+    <div class="din-archive-strip" aria-label="Project archive quick links">
+      <span>PROJECT ARCHIVE //</span>
+      {
+        archiveLinks.map((item, idx) => (
+          <>
+            <a href={item.href}>{item.num} {item.label}</a>
+            {idx < archiveLinks.length - 1 && <span aria-hidden="true">|</span>}
+          </>
+        ))
+      }
+      <span aria-hidden="true">|</span>
+      <a href="/projects/">ALL 5 SPECS</a>
+    </div>
+  </section>
 
-      <div class="sidenote-block">
-        <span class="sidenote-label">Reference Letters</span>
-        <p>
-          Former engineering colleagues, research collaborators, and mentees can review what to send when requesting a <a href="/letters/" class="text-link">recommendation letter →</a>
-        </p>
-      </div>
+  <!-- Work Experience Ledger -->
+  <section class="ledger-section" aria-labelledby="home-career-heading">
+    <div class="ledger-header">
+      <h2 id="home-career-heading" class="section-heading">Work Experience (2020 – Present)</h2>
+      <a href="/experience/" class="text-link mono-cite">Full Experience Record</a>
+    </div>
 
-      <div class="sidenote-block">
-        <span class="sidenote-label">Direct Contact</span>
-        <p>
-          Reach out directly at <a href={`mailto:${siteMetadata.email}`} class="text-link">{siteMetadata.email}</a> or view <a href="/contact/" class="text-link">contact details →</a>
-        </p>
-      </div>
-    </aside>
-  </div>
+    <table class="ledger-table">
+      <thead>
+        <tr>
+          <th style="width: 19%;">Period</th>
+          <th style="width: 24%;">Organization</th>
+          <th style="width: 27%;">Role</th>
+          <th>Overview</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          experienceList.map((exp) => (
+            <tr>
+              <td class="mono-cite" style="color: var(--signal); font-weight: 600;">{exp.period}</td>
+              <td>
+                <strong style="color: var(--ink); font-weight: 700;">
+                  <a href={`/experience/#${exp.id}`} class="text-link">{exp.organization}</a>
+                </strong>
+                <div class="mono-cite">{exp.location}</div>
+              </td>
+              <td>
+                <strong style="color: var(--ink); font-weight: 600;">{exp.role}</strong>
+                {exp.secondaryRole && <div class="mono-cite">{exp.secondaryRole}</div>}
+              </td>
+              <td class="sans-note">{exp.summary}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </section>
 
-  <!-- Callout: Current Role & Agricultural Interests -->
+  <!-- Current Operational Focus -->
   <section class="initiatives-callout" aria-labelledby="agri-initiatives-heading">
-    <span class="rubric-mark" style="margin-bottom: 0.2rem;">
-      {siteMetadata.currentRoleTag}
-    </span>
-    <h2 id="agri-initiatives-heading" class="section-heading">
-      {biographyNarrative.currentInitiativesTitle}
-    </h2>
-    <p class="sans-note" style="margin-top: 0.35rem;">
-      {biographyNarrative.currentInitiativesSubtitle}
-    </p>
+    <div class="initiatives-callout-head">
+      <h2 id="agri-initiatives-heading" class="din-spec-col-title" style="font-size: 1.05rem;">
+        {biographyNarrative.currentInitiativesTitle}
+      </h2>
+      <span class="mono-cite">{siteMetadata.currentRoleTag}</span>
+    </div>
 
     <div class="initiatives-grid">
       {
         biographyNarrative.currentInitiatives.map((item) => (
           <div class="initiative-item">
-            <div style="margin-bottom: 0.35rem;">
+            <div style="margin-bottom: 0.45rem;">
               <span
                 class:list={[
                   'status-tag',
@@ -121,106 +192,38 @@ const featuredProjects = projectsList.filter((p) => p.featured);
                 {item.status}
               </span>
             </div>
-            <strong style="font-family: var(--font-sans); font-size: 0.9rem; color: var(--ink); display: block; margin-bottom: 0.25rem;">
+            <strong style="font-size: 0.92rem; color: var(--ink); display: block; margin-bottom: 0.3rem;">
               {item.title}
             </strong>
-            <p class="sans-note" style="font-size: 0.82rem;">{item.description}</p>
+            <p class="sans-note" style="font-size: 0.83rem;">{item.description}</p>
           </div>
         ))
       }
     </div>
   </section>
 
-  <!-- Section 2: Experience Summary -->
-  <section class="ledger-section" aria-labelledby="home-career-heading">
-    <div class="ledger-header">
-      <div>
-        <span class="rubric-mark" style="margin-bottom: 0.2rem;">II. Work Experience</span>
-        <h2 id="home-career-heading" class="section-heading">
-          Industry &amp; Research Roles
-        </h2>
-      </div>
-      <a href="/experience/" class="text-link mono-cite">Full Work Experience →</a>
-    </div>
-
-    <table class="ledger-table">
-      <thead>
-        <tr>
-          <th style="width: 19%;">Period</th>
-          <th style="width: 25%;">Organization</th>
-          <th style="width: 26%;">Role</th>
-          <th>Overview</th>
-        </tr>
-      </thead>
-      <tbody>
-        {
-          experienceList.map((exp) => (
-            <tr>
-              <td class="mono-cite" style="color: var(--rubric); font-weight: 500;">{exp.period}</td>
-              <td>
-                <strong style="color: var(--ink); font-weight: 600;">
-                  <a href={`/experience/#${exp.id}`} class="text-link">{exp.organization}</a>
-                </strong>
-                <div class="mono-cite">{exp.location}</div>
-              </td>
-              <td>
-                <div style="color: var(--ink); font-weight: 500;">{exp.role}</div>
-                <div class="mono-cite">{exp.roleCategory}</div>
-              </td>
-              <td style="color: var(--ink-secondary);">{exp.summary}</td>
-            </tr>
-          ))
-        }
-      </tbody>
-    </table>
-  </section>
-
-  <!-- Section 3: Selected Engineering & Research Projects -->
-  <section class="ledger-section" aria-labelledby="home-projects-heading">
-    <div class="ledger-header">
-      <div>
-        <span class="rubric-mark" style="margin-bottom: 0.2rem;">III. Selected Work</span>
-        <h2 id="home-projects-heading" class="section-heading">
-          Selected Engineering &amp; Research Projects
-        </h2>
-      </div>
-      <a href="/projects/" class="text-link mono-cite">All 5 Projects →</a>
-    </div>
-
-    <div>
-      {featuredProjects.map((project) => <ProjectCard project={project} />)}
-    </div>
-  </section>
-
-  <!-- Section 4: Technical Skills -->
+  <!-- Technical Skills & Laboratory Instrumentation -->
   <section class="ledger-section" aria-labelledby="home-skills-heading">
     <div class="ledger-header">
-      <div>
-        <span class="rubric-mark" style="margin-bottom: 0.2rem;">IV. Technical Skills</span>
-        <h2 id="home-skills-heading" class="section-heading">
-          Software Stack &amp; Laboratory Instrumentation
-        </h2>
-      </div>
-      <a href="/cv/" class="text-link mono-cite">Full Curriculum Vitae →</a>
+      <h2 id="home-skills-heading" class="section-heading">Technical Stack &amp; Laboratory Instrumentation</h2>
+      <a href="/cv/" class="text-link mono-cite">Open Printable CV</a>
     </div>
 
     <table class="ledger-table">
       <thead>
         <tr>
-          <th style="width: 36%;">Area</th>
-          <th>Languages, Tools &amp; Instruments</th>
+          <th style="width: 30%;">Domain</th>
+          <th style="width: 30%;">Scope</th>
+          <th>Languages, Tools &amp; Techniques</th>
         </tr>
       </thead>
       <tbody>
         {
           skillGroups.map((group) => (
             <tr>
-              <td>
-                <strong style="color: var(--ink); font-weight: 600;">{group.category}</strong>
-              </td>
-              <td style="color: var(--ink-secondary);">
-                {group.skills.join(' · ')}
-              </td>
+              <td><strong style="color: var(--ink); font-weight: 700;">{group.category}</strong></td>
+              <td class="sans-note">{group.description}</td>
+              <td class="mono-cite" style="color: var(--ink);">{group.skills.join(' · ')}</td>
             </tr>
           ))
         }

@@ -22,14 +22,13 @@ const fullTitle = title === siteMetadata.title ? title : `${title}`;
 const canonicalUrl = new URL(canonicalPath, siteMetadata.siteUrl).toString();
 const ogImageUrl = new URL('/og-card.svg', siteMetadata.siteUrl).toString();
 
-const tocEntries = [
-  { href: '/', roman: 'I.', label: 'Overview' },
-  { href: '/about/', roman: 'II.', label: 'Biography & Education' },
-  { href: '/experience/', roman: 'III.', label: 'Work Experience' },
-  { href: '/projects/', roman: 'IV.', label: 'Projects & Research' },
-  { href: '/letters/', roman: 'V.', label: 'Reference Letters' },
-  { href: '/cv/', roman: 'VI.', label: 'Curriculum Vitae' },
-  { href: '/contact/', roman: 'VII.', label: 'Contact' },
+const navEntries = [
+  { href: '/', code: '01', label: 'Overview' },
+  { href: '/about/', code: '02', label: 'About' },
+  { href: '/experience/', code: '03', label: 'Experience' },
+  { href: '/projects/', code: '04', label: 'Projects' },
+  { href: '/cv/', code: '05', label: 'CV' },
+  { href: '/contact/', code: '06', label: 'Contact' },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -37,8 +36,6 @@ const isActive = (href: string) => {
   if (href === '/') return currentPath === '/';
   return currentPath.startsWith(href);
 };
-
-const activeEntry = tocEntries.find((item) => isActive(item.href)) || tocEntries[0];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -57,7 +54,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light" data-palette="d">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -83,52 +80,35 @@ const jsonLd = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <!-- Typography: Newsreader, Instrument Sans, IBM Plex Mono -->
+    <!-- DIN Technical Typography: Encode Sans Semi Condensed, Public Sans, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <!-- Theme & Palette Initialization (Default to Option D — Graphite & Mineral Teal, Light Paper) -->
+    <!-- Zero-Flash Theme Initialization -->
     <script is:inline>
       (function () {
-        var validThemes = { light: true, dark: true };
-        var validPalettes = { a: true, b: true, c: true, d: true };
         try {
           var params = new URLSearchParams(window.location.search);
           var urlTheme = (params.get('theme') || '').toLowerCase();
-          var urlPalette = (params.get('palette') || '').toLowerCase();
-
-          var savedTheme = localStorage.getItem('pw-monograph-theme');
-          var savedPalette = localStorage.getItem('pw-monograph-palette');
-
-          var finalTheme = validThemes[urlTheme]
-            ? urlTheme
-            : validThemes[savedTheme]
-              ? savedTheme
-              : 'light';
-          var finalPalette = validPalettes[urlPalette]
-            ? urlPalette
-            : validPalettes[savedPalette]
-              ? savedPalette
-              : 'd';
-
-          document.documentElement.setAttribute('data-theme', finalTheme);
-          document.documentElement.setAttribute('data-palette', finalPalette);
-
-          if (validThemes[urlTheme]) {
-            localStorage.setItem('pw-monograph-theme', urlTheme);
-          }
-          if (validPalettes[urlPalette]) {
-            localStorage.setItem('pw-monograph-palette', urlPalette);
+          var saved = localStorage.getItem('pw-din-theme');
+          var theme =
+            urlTheme === 'dark' || urlTheme === 'light'
+              ? urlTheme
+              : saved === 'dark' || saved === 'light'
+                ? saved
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          if (urlTheme === 'dark' || urlTheme === 'light') {
+            localStorage.setItem('pw-din-theme', urlTheme);
           }
         } catch (e) {
           document.documentElement.setAttribute('data-theme', 'light');
-          document.documentElement.setAttribute('data-palette', 'd');
         }
       })();
     </script>
@@ -136,162 +116,126 @@ const jsonLd = {
   <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <!-- Mobile & Tablet Top Bar -->
-    <header class="mobile-folio-bar">
-      <div class="mobile-folio-top">
-        <a href="/" class="mobile-author-name">{siteMetadata.name}</a>
-        <div class="mobile-folio-controls">
-          <button
-            type="button"
-            class="theme-switch-btn"
-            data-theme-toggle
-            aria-label="Switch reading surface tone"
-          >
-            <span class="mode-label-light">Dark Mode</span>
-            <span class="mode-label-dark">Light Mode</span>
-          </button>
-          <button
-            type="button"
-            id="mobile-toc-btn"
-            class="toc-toggle-btn"
-            aria-expanded="false"
-            aria-controls="mobile-toc-sheet"
-          >
-            Menu ({activeEntry.roman.replace('.', '')})
-          </button>
-        </div>
+    <div class="din-shell">
+      <!-- Left Full-Height DIN Signal Green Binding Edge -->
+      <div class="din-binding-bar" aria-hidden="true">
+        <span class="din-binding-text">INDEX // REF: PW-SYS-2026</span>
       </div>
 
-      <nav id="mobile-toc-sheet" class="mobile-toc-sheet" hidden aria-label="Mobile Navigation">
-        <ol class="toc-list">
-          {
-            tocEntries.map((item) => (
-              <li class:list={[{ active: isActive(item.href) }]}>
-                <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
-                  <span class="toc-title">
-                    <span class="toc-roman">{item.roman}</span> {item.label}
-                  </span>
-                </a>
-              </li>
-            ))
-          }
-        </ol>
-        <div class="mobile-toc-footer">
-          <a href={`mailto:${siteMetadata.email}`} class="text-link">{siteMetadata.email}</a>
-          <span>·</span>
-          <a href={siteMetadata.githubUrl} target="_blank" rel="noopener noreferrer" class="text-link">
-            github.com/{siteMetadata.githubUsername} ↗
+      <!-- Primary Specification Sheet -->
+      <div class="din-sheet">
+        <header class="din-masthead">
+          <a href="/" class="din-brand">
+            <span class="din-brand-name">{siteMetadata.name}</span>
+            <span class="din-brand-sub">Data &amp; Materials Systems Engineering</span>
           </a>
-        </div>
-      </nav>
-    </header>
 
-    <!-- Primary Editorial Frame -->
-    <div class="monograph-wrapper">
-      <div class="monograph-frame">
-        <!-- Left Running Spine -->
-        <aside class="monograph-spine" aria-label="Author Identity and Site Navigation">
-          <div class="spine-sticky">
-            <div class="spine-identity">
-              <a href="/" class="spine-author">{siteMetadata.name}</a>
-              <p class="spine-role-primary">Data Engineer &amp; Materials Scientist</p>
-              <p class="spine-Subrole">Ex-Tesla &middot; Ex-Rivian &middot; ATOM Science</p>
-              <p class="spine-Subrole" style="margin-top: 0.3rem;">
-                Business Operations &amp; Strategy,<br />Family-Owned Enterprise
-              </p>
-              <p class="spine-credentials" style="margin-top: 0.45rem;">
-                M.Eng. UC Berkeley &middot; B.S. UCSD
-              </p>
-            </div>
-
-            <nav class="spine-nav" aria-label="Primary Navigation">
-              <p class="spine-rubric">Directory</p>
-              <ol class="toc-list">
-                {
-                  tocEntries.map((item) => (
-                    <li class:list={[{ active: isActive(item.href) }]}>
-                      <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
-                        <span class="toc-title">
-                          <span class="toc-roman">{item.roman}</span> {item.label}
-                        </span>
-                      </a>
-                    </li>
-                  ))
-                }
-              </ol>
-            </nav>
-
-            <div class="spine-correspondence">
-              <p class="spine-rubric">Contact</p>
-              <p class="spine-contact-line">
-                <a href={`mailto:${siteMetadata.email}`} class="text-link">{siteMetadata.email}</a>
-              </p>
-              <p class="spine-contact-line" style="margin-top: 0.35rem;">
-                <a href={siteMetadata.githubUrl} target="_blank" rel="noopener noreferrer" class="text-link">
-                  github.com/{siteMetadata.githubUsername} ↗
+          <nav class="din-nav" aria-label="Primary Navigation">
+            {
+              navEntries.map((item) => (
+                <a
+                  href={item.href}
+                  class:list={['din-nav-link', { active: isActive(item.href) }]}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                >
+                  [ {item.code} {item.label} ]
                 </a>
-              </p>
-            </div>
+              ))
+            }
+          </nav>
 
-            <div class="spine-reading-mode">
-              <button
-                type="button"
-                class="theme-switch-btn"
-                data-theme-toggle
-                aria-label="Toggle between Cotton Paper (Light) and Charcoal Vellum (Dark)"
-              >
-                <span class="mode-label-light">Switch to Dark Surface</span>
-                <span class="mode-label-dark">Switch to Light Paper</span>
-              </button>
+          <div class="din-masthead-right">
+            <div class="din-contact-block">
+              <span class="din-contact-label">Contact</span>
+              <a href={`mailto:${siteMetadata.email}`} class="din-contact-email">{siteMetadata.email}</a>
             </div>
+            <button
+              type="button"
+              class="din-mode-btn"
+              data-theme-toggle
+              aria-label="Toggle light and dark surface"
+            >
+              <span class="mode-label-light">Dark</span>
+              <span class="mode-label-dark">Light</span>
+            </button>
+            <button
+              type="button"
+              id="mobile-menu-btn"
+              class="din-mobile-menu-btn"
+              aria-expanded="false"
+              aria-controls="mobile-nav-drawer"
+            >
+              Menu
+            </button>
           </div>
-        </aside>
+        </header>
 
-        <!-- Main Content Area -->
-        <main id="main-content" class="monograph-main">
+        <!-- Mobile Navigation Drawer -->
+        <nav id="mobile-nav-drawer" class="din-mobile-drawer" hidden aria-label="Mobile Navigation">
+          <ul class="din-mobile-drawer-list">
+            {
+              navEntries.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class:list={[{ active: isActive(item.href) }]}
+                    aria-current={isActive(item.href) ? 'page' : undefined}
+                  >
+                    {item.code} {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="din-mobile-drawer-foot">
+            <a href={`mailto:${siteMetadata.email}`} class="text-link">{siteMetadata.email}</a>
+            <a href="/letters/" class="text-link">Reference Letters</a>
+            <a href={siteMetadata.githubUrl} target="_blank" rel="noopener noreferrer" class="text-link">
+              github.com/{siteMetadata.githubUsername}
+            </a>
+          </div>
+        </nav>
+
+        <main id="main-content">
           <slot />
-
-          <footer class="monograph-colophon">
-            <div class="colophon-row">
-              <span>
-                &copy; {new Date().getFullYear()} {siteMetadata.name} &middot; <a href={`mailto:${siteMetadata.email}`} class="text-link">{siteMetadata.email}</a>
-              </span>
-              <span class="mono-cite">
-                <a href={siteMetadata.githubUrl} target="_blank" rel="noopener noreferrer" class="text-link">GitHub ({siteMetadata.githubUsername})</a>
-                &middot;
-                <a href="https://putrawibisono.com" class="text-link">putrawibisono.com</a>
-              </span>
-            </div>
-          </footer>
         </main>
+
+        <footer class="din-colophon">
+          <span>PUTRAWIBISONO.COM // TECHNICAL SPECIFICATION SHEET</span>
+          <span>
+            <a href="/letters/">Reference Letters</a> &middot;
+            <a href={siteMetadata.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ({siteMetadata.githubUsername})</a>
+          </span>
+          <span>
+            EMAIL: <a href={`mailto:${siteMetadata.email}`}>{siteMetadata.email}</a>
+          </span>
+        </footer>
       </div>
     </div>
 
     <script is:inline>
       (function () {
-        var toggleButtons = document.querySelectorAll('[data-theme-toggle]');
-        toggleButtons.forEach(function (btn) {
+        document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             var current = document.documentElement.getAttribute('data-theme') || 'light';
             var next = current === 'light' ? 'dark' : 'light';
             document.documentElement.setAttribute('data-theme', next);
             try {
-              localStorage.setItem('pw-monograph-theme', next);
+              localStorage.setItem('pw-din-theme', next);
             } catch (e) {}
-            window.dispatchEvent(new CustomEvent('pw:color-change'));
           });
         });
 
-        var tocBtn = document.getElementById('mobile-toc-btn');
-        var tocSheet = document.getElementById('mobile-toc-sheet');
-        if (tocBtn && tocSheet) {
-          tocBtn.addEventListener('click', function () {
-            var expanded = tocBtn.getAttribute('aria-expanded') === 'true';
-            tocBtn.setAttribute('aria-expanded', String(!expanded));
+        var menuBtn = document.getElementById('mobile-menu-btn');
+        var drawer = document.getElementById('mobile-nav-drawer');
+        if (menuBtn && drawer) {
+          menuBtn.addEventListener('click', function () {
+            var expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+            menuBtn.setAttribute('aria-expanded', String(!expanded));
             if (expanded) {
-              tocSheet.setAttribute('hidden', '');
+              drawer.setAttribute('hidden', '');
             } else {
-              tocSheet.removeAttribute('hidden');
+              drawer.removeAttribute('hidden');
             }
           });
         }
